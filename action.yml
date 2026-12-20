@@ -1,0 +1,23 @@
+name: "promptpack — Prompt Bundle Drift Check"
+description: "Verify that your compiled prompts.bundle.json matches your source prompt directory."
+author: "farryq"
+branding:
+  icon: "package"
+  color: "purple"
+
+inputs:
+  dir:
+    description: "Directory containing .md/.txt prompt files"
+    required: false
+    default: "prompts"
+  bundle:
+    description: "Compiled bundle JSON file path"
+    required: false
+    default: "prompts.bundle.json"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Verify prompt bundle
+      shell: bash
+      run: npx -y @farryq/promptpack "${{ inputs.dir }}" --out "${{ inputs.bundle }}" --check
