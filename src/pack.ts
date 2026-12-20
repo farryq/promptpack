@@ -97,3 +97,20 @@ export function createDemoBundle(): PromptBundle {
     { path: "tasks/summarize.md", content: "Summarize {{topic}} in {{bullets}} bullet points." },
   ]);
 }
+
+export function formatMarkdown(bundle: PromptBundle): string {
+  const lines = [
+    `## promptpack Manifest (\`${bundle.digest.slice(0, 12)}\`)`,
+    "",
+    `| Prompts | Total Tokens | Digest |`,
+    `| ---: | ---: | :--- |`,
+    `| ${bundle.totalPrompts} | ${bundle.totalTokens} | \`${bundle.digest.slice(0, 16)}\` |`,
+    "",
+    "| ID | Tokens | Variables | SHA-256 |",
+    "| :--- | ---: | :--- | :--- |",
+    ...bundle.prompts.map(
+      (p) => `| \`${p.id}\` | ${p.approxTokens} | ${p.variables.length ? p.variables.map((v) => `\`${v}\``).join(", ") : "—"} | \`${p.sha256.slice(0, 12)}\` |`
+    ),
+  ];
+  return lines.join("\n");
+}

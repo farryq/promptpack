@@ -1,6 +1,6 @@
 {
   "name": "@farryq/promptpack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency LLM prompt bundle compiler & SHA-256 checksum locker — packs prompt directories into deterministic JSON bundles with token counts, variable manifests & CI drift checks.",
   "type": "module",
   "license": "MIT",
